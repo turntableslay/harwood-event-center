@@ -1,0 +1,13 @@
+{
+  "name": "Harwood Event Center",
+  "short_name": "Harwood",
+  "description": "Downtown Dallas event venue for up to 650 guests.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0a0807",
+  "theme_color": "#0a0807",
+  "icons": [
+    { "src": "/img/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/img/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
