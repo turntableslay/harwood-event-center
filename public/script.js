@@ -93,6 +93,7 @@ const cap = $('.lightbox__caption', lb);
 const count = $('.lightbox__count', lb);
 const zIn = $('.lightbox__zoom-in', lb);
 const zOut = $('.lightbox__zoom-out', lb);
+const pct = $('.lightbox__pct', lb);
 const MAX = 5, STEP = 1.6;
 let group = [], idx = 0, lastFocus = null, media = null;
 let scale = 1, tx = 0, ty = 0;            // current transform
@@ -106,6 +107,7 @@ const apply = (animate = false) => {
   lb.classList.toggle('is-zoomed', scale > 1.01);
   zOut.disabled = scale <= 1.01;
   zIn.disabled = scale >= MAX - .01;
+  pct.textContent = Math.round(scale * 100) + '%';
 };
 // keep the image covering the view once zoomed; centered at 1x
 const clamp = () => {
@@ -194,6 +196,7 @@ $('.lightbox__next', lb).addEventListener('click', () => show(idx + 1));
 $('.lightbox__prev', lb).addEventListener('click', () => show(idx - 1));
 zIn.addEventListener('click', () => zoomAt(scale * STEP, ...center()));
 zOut.addEventListener('click', () => zoomAt(scale / STEP, ...center()));
+pct.addEventListener('click', () => zoomAt(1, ...center()));
 
 /* Pointer gestures on the stage (touch, pen and mouse) */
 stage.addEventListener('pointerdown', e => {

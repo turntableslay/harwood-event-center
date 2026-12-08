@@ -14,4 +14,4 @@
 
 ## Pages
 - [Home: venue overview, spaces, floor plan, gallery, FAQ, booking and location](https://harwoodeventcenter.com/)
-- [Floor plan image](https://harwoodeventcenter.com/img/harwood-event-center-floor-plan.jpg)
+- [Floor plan image](https://harwoodeventcenter.com/img/harwood-event-center-floor-plan-v2.jpg)

@@ -43,7 +43,7 @@
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;family=Jost:wght@300;400;500&amp;display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;family=Jost:wght@300;400;500&amp;display=swap" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;family=Jost:wght@300;400;500&amp;display=swap"></noscript>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=20261208b">
 
 <!-- ===== Structured data (Schema.org) ===== -->
 <script type="application/ld+json">
@@ -67,7 +67,7 @@
         "https://harwoodeventcenter.com/img/harwood-event-center-booth-row-1538w.webp",
         "https://harwoodeventcenter.com/img/harwood-event-center-vip-lounge-1536w.webp",
         "https://harwoodeventcenter.com/img/harwood-event-center-aquarium-lounge-1590w.webp",
-        "https://harwoodeventcenter.com/img/harwood-event-center-floor-plan.jpg"
+        "https://harwoodeventcenter.com/img/harwood-event-center-floor-plan-v2.jpg"
       ],
       "address": {
         "@type": "PostalAddress",
@@ -326,10 +326,10 @@
 <!-- ========== FLOOR PLAN ========== -->
 <section class="section plan" id="floor-plan" aria-labelledby="plan-title">
   <div class="wrap plan__grid">
-    <figure class="plan__img reveal" data-lightbox="plan" data-src="img/harwood-event-center-floor-plan.webp" data-caption="Harwood Event Center floor plan">
+    <figure class="plan__img reveal" data-lightbox="plan" data-src="img/harwood-event-center-floor-plan-v2.webp" data-caption="Harwood Event Center floor plan">
         <button class="zoom" type="button" aria-label="Enlarge the floor plan"></button>
-      <img src="img/harwood-event-center-floor-plan-800w.webp"
-           srcset="img/harwood-event-center-floor-plan-800w.webp 800w, img/harwood-event-center-floor-plan.webp 1247w"
+      <img src="img/harwood-event-center-floor-plan-v2-800w.webp"
+           srcset="img/harwood-event-center-floor-plan-v2-800w.webp 800w, img/harwood-event-center-floor-plan-v2.webp 1247w"
            sizes="(max-width: 900px) 100vw, 50vw" width="800" height="809" loading="lazy" decoding="async"
            alt="Harwood Event Center floor plan showing the entrance, bar, dance floor, DJ booth, restrooms and seating sections DF1 to DF8, A1 to A5, C1, C3, C4, M1 and M2">
       <figcaption class="plan__zoom">Tap to enlarge</figcaption>
@@ -351,7 +351,7 @@
 
       <div class="plan__actions">
         <a class="btn btn--gold" href="#book">Request This Space</a>
-        <a class="btn btn--ghost" href="img/harwood-event-center-floor-plan.jpg" download="harwood-event-center-floor-plan.jpg">Download Floor Plan</a>
+        <a class="btn btn--ghost" href="img/harwood-event-center-floor-plan-v2.jpg" download="harwood-event-center-floor-plan.jpg">Download Floor Plan</a>
       </div>
     </div>
   </div>
@@ -586,24 +586,35 @@
 </nav>
 
 <!-- Lightbox (zoomable viewer) -->
-<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Media viewer" hidden>
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lb-caption" hidden>
   <div class="lightbox__stage"></div>
   <div class="lightbox__top">
     <p class="lightbox__count" aria-live="polite"></p>
-    <div class="lightbox__tools">
-      <button class="lb-btn lightbox__zoom-out" type="button" aria-label="Zoom out">&minus;</button>
-      <button class="lb-btn lightbox__zoom-in" type="button" aria-label="Zoom in">+</button>
-      <button class="lb-btn lightbox__close" type="button" aria-label="Close">&times;</button>
-    </div>
+    <button class="lb-btn lightbox__close" type="button" aria-label="Close">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
   </div>
-  <button class="lb-btn lightbox__nav lightbox__prev" type="button" aria-label="Previous">&#8249;</button>
-  <button class="lb-btn lightbox__nav lightbox__next" type="button" aria-label="Next">&#8250;</button>
   <div class="lightbox__bottom">
-    <p class="lightbox__caption"></p>
-    <p class="lightbox__hint"><span class="hint-touch">Pinch or double-tap to zoom</span><span class="hint-mouse">Scroll or double-click to zoom &middot; drag to move</span></p>
+    <div class="lightbox__text">
+      <p class="lightbox__caption" id="lb-caption"></p>
+      <p class="lightbox__hint"><span class="hint-touch">Pinch or double-tap to zoom</span><span class="hint-mouse">Scroll or double-click to zoom</span></p>
+    </div>
+    <div class="lightbox__bar">
+      <button class="lb-btn lightbox__nav lightbox__prev" type="button" aria-label="Previous photo">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+      </button>
+      <div class="lightbox__zoom" role="group" aria-label="Zoom">
+        <button class="lightbox__zoom-out" type="button" aria-label="Zoom out"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+        <button class="lightbox__pct" type="button" aria-label="Reset zoom">100%</button>
+        <button class="lightbox__zoom-in" type="button" aria-label="Zoom in"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button>
+      </div>
+      <button class="lb-btn lightbox__nav lightbox__next" type="button" aria-label="Next photo">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+      </button>
+    </div>
   </div>
 </div>
 
-<script src="script.js" defer></script>
+<script src="script.js?v=20261208b" defer></script>
 </body>
 </html>
